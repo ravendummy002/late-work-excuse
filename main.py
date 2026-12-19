@@ -15,11 +15,24 @@ LINE = (
 )
 
 
+def validated_line() -> str:
+    """Return the entry line after checking the one-line constraints."""
+    line = LINE.strip()
+    if not line or "\n" in line or "\r" in line:
+        raise ValueError("entry must be a single non-empty line")
+    if len(line) > 160:
+        raise ValueError("entry must be at most 160 characters")
+    return line
+
+
 def main() -> None:
+    line = validated_line()
     os.makedirs("/output", exist_ok=True)
+    # The gate reads this file, so it holds exactly the validated
+    # line plus one trailing newline and nothing else.
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(LINE + "\n")
-    print(LINE)
+        handle.write(line + "\n")
+    print(line)
 
 
 if __name__ == "__main__":
